@@ -1,0 +1,29 @@
+import React, { useState } from 'react';
+import API from '../api';
+
+function CreateProject() {
+  const [form, setForm] = useState({ title: '', description: '', link: '' });
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      await API.post('/projects', form);
+      alert('Project created');
+      setForm({ title: '', description: '', link: '' });
+    } catch (err) {
+      alert(err?.response?.data?.error || 'Failed to create project');
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <h3>Add Project</h3>
+      <input value={form.title} required placeholder="Title" onChange={(e) => setForm({ ...form, title: e.target.value })} />
+      <textarea value={form.description} placeholder="Description" onChange={(e) => setForm({ ...form, description: e.target.value })} />
+      <input value={form.link} placeholder="Link (optional)" onChange={(e) => setForm({ ...form, link: e.target.value })} />
+      <button type="submit">Create</button>
+    </form>
+  );
+}
+
+export default CreateProject;

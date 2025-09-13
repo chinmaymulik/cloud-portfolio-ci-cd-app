@@ -1,0 +1,25 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+
+function Navbar() {
+  const token = localStorage.getItem('token');
+  const role = localStorage.getItem('role');
+  return (
+    <nav>
+      <Link to="/">Projects</Link>
+      {token ? (
+        <>
+          {role === 'admin' && <Link to="/create">Add Project</Link>}
+          <button onClick={() => { localStorage.clear(); window.location.href = '/'; }}>Logout</button>
+        </>
+      ) : (
+        <>
+          <Link to="/login">Login</Link>
+          <Link to="/register">Register</Link>
+        </>
+      )}
+    </nav>
+  );
+}
+
+export default Navbar;
